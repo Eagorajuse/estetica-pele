@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>PeleMap - Relatório</title>
+    <style>
+        @page {
+            margin: 3cm 2cm 2cm 3cm;
+        }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            text-align: justify;
+            color: #000;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: bold;
+            margin-top: 18pt; /* roughly 1.5 line empty space */
+            margin-bottom: 12pt;
+            text-align: left;
+        }
+        h1 {
+            text-transform: uppercase;
+        }
+        p {
+            text-indent: 1.25cm;
+            margin-bottom: 0;
+            margin-top: 0;
+        }
+        .capa {
+            text-align: center;
+            line-height: 1.0;
+        }
+        .capa p {
+            text-indent: 0;
+        }
+        .capa h1 {
+            text-align: center;
+            margin-top: 300px;
+        }
+        .capa-footer {
+            text-align: center;
+            margin-top: 350px;
+        }
+        .resumo-title {
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .keywords {
+            margin-top: 12pt;
+            text-indent: 0;
+        }
+        .grafico-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .grafico-container img {
+            max-width: 90%;
+        }
+        .grafico-legenda {
+            text-align: center;
+            font-size: 10pt;
+            text-indent: 0;
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CAPA -->
+    <div class="capa">
+        <p>EQUIPE ESTÉTICA E TECNOLOGIA</p>
+        <p>[NOME DO ALUNO 1]</p>
+        <p>[NOME DO ALUNO 2]</p>
+        <p>[NOME DO ALUNO 3]</p>
+
+        <h1>PELEMAP: SISTEMA INTELIGENTE DE ANÁLISE E ORIENTAÇÃO ESTÉTICA - SOLUÇÃO TECNOLÓGICA HUMANIZADA PARA A POPULAÇÃO</h1>
+
+        <div style="text-align: right; margin-top: 100px; width: 50%; float: right;">
+            <p style="text-indent: 0; text-align: justify; font-size: 10pt; line-height: 1.0;">Relatório de pesquisa e desenvolvimento de software aplicativo apresentado na Prêmio Jovem Cientista, focando em Inteligência Artificial para o Bem Comum.</p>
+            <p style="text-indent: 0; text-align: left; font-size: 10pt; margin-top: 10px;">Orientador: Prof. Alex Lucas</p>
+        </div>
+        <div style="clear: both;"></div>
+
+        <div class="capa-footer">
+            <p>LONDRINA</p>
+            <p>2026</p>
+        </div>
+    </div>
+
+    <!-- RESUMO -->
+    <div class="page-break"></div>
+    <h2 class="resumo-title">RESUMO</h2>
+    <p>Atualmente tem se falado muito sobre o acesso à saúde primária e o consumo indiscriminado de cosméticos. A população, especialmente as classes sociais com menor poder aquisitivo e os adolescentes, enfrenta uma epidemia silenciosa de "automedicação estética", impulsionada por tendências virais não regulamentadas nas redes sociais. Esse comportamento desordenado gera problemas cutâneos severos e recorrentes, como manifestações de acne de perfil inflamatório, dermatites irritativas crônicas e lesões permanentes na barreira hidrolipídica protetora, além de resultar em um prejuízo financeiro imenso para famílias vulneráveis com a compra de dermocosméticos fundamentalmente ineficazes para aquele biotipo biológico específico. Diante desse cenário clínico adverso e da gritante desigualdade no acesso a especialistas médicos, surgiu a concepção primária do projeto PeleMap. O nosso aplicativo não se propõe a atuar como um médico dermatologista final, mas como um sistema de triagem primária educacional, utilizando ferramentas avançadas de Inteligência Artificial, especificamente núcleos de Visão Computacional, alinhados de forma síncrona a um questionário estruturado de anamnese para simular o raciocínio heurístico clínico de um profissional de estética. Na tela inicial, construída em ambiente isolado (PWA) e altamente otimizado para celulares de baixo custo de processamento, o aplicativo acolhe o usuário, aplica um questionário simplificado base e, por fim, processa os pixels de uma foto momentânea da face para extrair dados analíticos para fornecer um panorama assertivo do seu atual tipo de pele dérmica. O mecanismo subjacente funciona cruzando esses dados visuais (índices de brilho e eritema) contra um banco de regras dermatológicas curado, alertando ativamente os usuários contra componentes químicos prejudiciais e oferecendo recomendações de ativos corretos, promovendo um consumo não apenas consciente, como direcionado e cientificamente amparado. Nosso objetivo basilar como equipe de pesquisa é assegurar que esse núcleo de IA alcance e impacte positivamente o máximo de jovens e adultos que, por questões prioritariamente financeiras ou até mesmo logísticas, não detêm a cultura ou o acesso vital ao cuidado preventivo sistêmico, cumprindo assim o macro-objetivo social de colocar as ramificações mais profundas e estigmatizadas da Inteligência Artificial a serviço integral e utilitário do Bem Comum.</p>
+    <p class="keywords"><strong>Palavras-chave:</strong> PeleMap. Inteligência Artificial. Inclusão Social. Estética Computacional. Bem Comum. Prevenção.</p>
+
+    <!-- ABSTRACT -->
+    <div class="page-break"></div>
+    <h2 class="resumo-title">ABSTRACT</h2>
+    <p>Nowadays, there has been a lot of talk about access to primary healthcare and the indiscriminate consumption of cosmetic products. The population, especially the lower-income social classes and teenagers, faces a silent epidemic of "aesthetic self-medication," driven by unregulated viral trends on social media platforms. This erratic behavior leads to severe and recurrent skin problems, such as manifestations of inflammatory acne, chronic irritant dermatitis, and permanent damage to the protective hydrolipidic barrier, in addition to causing immense financial loss to vulnerable families through the purchase of dermocosmetics that are fundamentally ineffective for their specific biological biotype. Faced with this adverse clinical scenario and the glaring inequality in access to medical specialists, the primary concept of the PeleMap project was born. Our application is not intended to act as a final dermatologist, but rather as an educational primary triage system, utilizing advanced Artificial Intelligence tools—specifically Computer Vision cores—synchronously aligned with a structured anamnesis questionnaire to simulate the clinical heuristic reasoning of an aesthetic professional. On the home screen, built in an isolated environment (PWA) and highly optimized for low-processing-power mobile phones, the app welcomes the user, administers a basic simplified questionnaire, and finally processes the pixels of a real-time facial photo to extract analytical data to provide an assertive overview of their current skin type. The underlying mechanism works by cross-referencing this visual data (brightness and erythema indices) against a curated database of dermatological rules, actively alerting users against harmful chemical components and offering recommendations for the correct active ingredients, promoting consumption that is not only conscious but targeted and scientifically supported. Our fundamental objective as a research team is to assure that this AI core reaches and positively impacts as many youths and adults as possible who, primarily due to financial or logistical reasons, do not have the culture or vital access to systemic preventive care, thereby fulfilling the societal macro-objective of putting the deepest and most stigmatized branches of Artificial Intelligence completely at the utilitarian service of the Common Good.</p>
+    <p class="keywords"><strong>Keywords:</strong> PeleMap. Artificial Intelligence. Social Inclusion. Computational Aesthetics. Common Good. Prevention.</p>
+
+    <!-- SUMÁRIO -->
+    <div class="page-break"></div>
+    <h2 class="resumo-title">SUMÁRIO</h2>
+    <p style="text-indent: 0; line-height: 2.0;"><strong>1. INTRODUÇÃO</strong> ............................................................................................ 05</p>
+    <p style="text-indent: 0; line-height: 2.0;"><strong>2. REVISÃO DE LITERATURA</strong> ..................................................................... 07</p>
+    <p style="text-indent: 0; line-height: 2.0;"><strong>3. PROBLEMATIZAÇÃO E JUSTIFICATIVA</strong> .............................................. 09</p>
+    <p style="text-indent: 0; line-height: 2.0;"><strong>4. OBJETIVOS</strong> ................................................................................................... 12</p>
+    <p style="text-indent: 0; line-height: 2.0;">&nbsp;&nbsp;&nbsp;&nbsp;4.1. OBJETIVO GERAL .................................................................................... 12</p>
+    <p style="text-indent: 0; line-height: 2.0;">&nbsp;&nbsp;&nbsp;&nbsp;4.2. OBJETIVOS ESPECÍFICOS ....................................................................... 12</p>
+    <p style="text-indent: 0; line-height: 2.0;"><strong>5. MATERIAIS E MÉTODOS</strong> .......................................................................... 14</p>
+    <p style="text-indent: 0; line-height: 2.0;">&nbsp;&nbsp;&nbsp;&nbsp;5.1. ASPECTOS METODOLÓGICOS .............................................................. 14</p>
+    <p style="text-indent: 0; line-height: 2.0;"><strong>6. RESULTADOS E DISCUSSÃO</strong> .................................................................. 16</p>
+    <p style="text-indent: 0; line-height: 2.0;"><strong>7. CONSIDERAÇÕES FINAIS</strong> ........................................................................ 19</p>
+    <p style="text-indent: 0; line-height: 2.0;"><strong>REFERÊNCIAS</strong> ................................................................................................. 20</p>
+
+</body>
+</html>

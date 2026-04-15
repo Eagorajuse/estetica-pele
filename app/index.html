@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PeleMap - Inteligência Artificial Estética</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js para o Gráfico de Engajamento -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <main id="app-container">
+        
+        <!-- Splash Screen -->
+        <section id="splash-screen" class="view active">
+            <div class="splash-content">
+                <img src="assets/img/pelemap_logo.png" alt="PeleMap Logo" class="brand-logo glass-effect">
+                <h1 class="brand-title">PeleMap</h1>
+                <p class="brand-subtitle">Inteligência em Biometria Estética</p>
+                <div class="loader"></div>
+            </div>
+        </section>
+
+        <!-- Login / Cadastro -->
+        <section id="login-screen" class="view">
+            <header class="home-header">
+                <div class="institution-badge">
+                    <img src="assets/img/colegio_logo.png" alt="Logo Colégio Estadual" class="school-logo">
+                    <div class="school-details">
+                        <span class="school-name">Colégio Estadual Professora Angelina AnnaMaria Cônsolo Do Prado</span>
+                        <span class="course-name">Curso Técnico em Estética</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="form-container" style="justify-content: center;">
+                <img src="assets/img/pelemap_logo.png" alt="PeleMap" style="width:100px; margin: 0 auto 24px auto;">
+                <h2 style="text-align: center; margin-bottom: 24px;">Controle de Acesso</h2>
+                
+                <form id="auth-form" class="auth-form">
+                    <div class="input-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="auth-name" placeholder="Ex: Maria Clara" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Acadêmico / Pessoal</label>
+                        <input type="email" id="auth-email" placeholder="maria@escola.com" required>
+                    </div>
+                    <button type="button" id="btn-login" class="btn-primary ripple" style="margin-top: 16px;">Entrar / Cadastrar</button>
+                </form>
+            </div>
+            
+            <footer class="partners-section">
+                <p class="partners-title">Apoiadores & Parceiros</p>
+                <div class="partners-grid">
+                    <div class="partner-placeholder">Logo Parceiro 1</div>
+                    <div class="partner-placeholder">Logo Parceiro 2</div>
+                </div>
+            </footer>
+        </section>
+
+        <!-- Dashboard (Área do Paciente) -->
+        <section id="dashboard-screen" class="view">
+            <header class="app-header" style="justify-content: space-between;">
+                <h3>Dashboard</h3>
+                <button class="btn-back" id="btn-logout" style="margin:0; font-size: 0.9rem;">Sair</button>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="welcome-card">
+                    <h2>Olá, <span id="user-display-name">Paciente</span>!</h2>
+                    <p>Aqui está o seu mapa de engajamento clínico e rotina de skincare.</p>
+                </div>
+
+                <div class="chart-card">
+                    <h4>Seu Engajamento (7 Dias)</h4>
+                    <canvas id="engagementChart"></canvas>
+                </div>
+
+                <button id="btn-start" class="btn-primary ripple mt-4">Iniciar Nova Avaliação Clínica</button>
+            </div>
+        </section>
+
+        <!-- Ficha / Cadastro do Cliente -->
+        <section id="client-info-screen" class="view">
+            <header class="app-header">
+                <button class="btn-back" id="btn-back-dashboard">←</button>
+                <h3>Triagem do Paciente</h3>
+            </header>
+
+            <div class="form-container" style="justify-content: flex-start;">
+                <p style="margin-bottom: 24px; color: var(--color-text-muted); font-size: 0.9rem;">
+                    Preencha os dados do cliente que passará pela máquina para que eles constem no Laudo Oficial.
+                </p>
+                <form id="client-form" class="auth-form">
+                    <div class="input-group">
+                        <label>Nome Completo do Cliente</label>
+                        <input type="text" id="client-name" placeholder="Ex: João da Silva" required>
+                    </div>
+                    <div style="display: flex; gap: 16px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Idade</label>
+                            <input type="number" id="client-age" placeholder="Ex: 25" required>
+                        </div>
+                        <div class="input-group" style="flex: 2;">
+                            <label>Telefone / Contato</label>
+                            <input type="tel" id="client-phone" placeholder="(43) 90000-0000">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Queixa Principal (O que originou a busca?)</label>
+                        <input type="text" id="client-complaint" placeholder="Ex: Excesso de espinhas" required>
+                    </div>
+                    
+                    <button type="button" id="btn-submit-client" class="btn-primary ripple" style="margin-top: 32px;">Avançar para Anamnese</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Formulário de Anamnese -->
+        <section id="anamnesis-screen" class="view">
+            <header class="app-header">
+                <button class="btn-back" id="btn-back-home">←</button>
+                <h3>Anamnese Clínica</h3>
+            </header>
+
+            <div class="form-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="form-progress"></div>
+                </div>
+                
+                <form id="anamnesis-form">
+                    <div class="question-card active" id="q1">
+                        <h4>Como sua pele se comporta algumas horas após lavar o rosto?</h4>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="oiliness" value="seca"> Repuxa, fica opaca e descamando</label>
+                            <label class="option-label"><input type="radio" name="oiliness" value="mista"> Fica oleosa apenas na zona T (testa, nariz e queixo)</label>
+                            <label class="option-label"><input type="radio" name="oiliness" value="oleosa"> Fica brilhante e pegajosa em todo o rosto</label>
+                            <label class="option-label"><input type="radio" name="oiliness" value="normal"> Mantém-se equilibrada, sem excesso de brilho</label>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q2">
+                        <h4>Com que frequência você apresenta cravos ou espinhas (acne)?</h4>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="acne" value="nenhuma"> Quase nunca</label>
+                            <label class="option-label"><input type="radio" name="acne" value="leve"> Raramente, pequenas lesões pontuais</label>
+                            <label class="option-label"><input type="radio" name="acne" value="moderada"> Frequentemente, algumas espinhas inflamadas</label>
+                            <label class="option-label"><input type="radio" name="acne" value="severa"> Constantemente, nódulos doloridos e vermelhidão</label>
+                        </div>
+                    </div>
+
+                    <div class="question-card" id="q3">
+                        <h4>Você tem sensibilidade (ardência, vermelhidão extrema) com facilidade?</h4>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="sensitivity" value="sim"> Sim, quase tudo irrita minha pele</label>
+                            <label class="option-label"><input type="radio" name="sensitivity" value="nao"> Não, minha pele é resistente</label>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="navigation-buttons">
+                    <button id="btn-prev-question" class="btn-secondary" disabled>Anterior</button>
+                    <button id="btn-next-question" class="btn-primary">Próxima</button>
+                    <button id="btn-submit-form" class="btn-primary" style="display: none;">Analisar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scanner Biométrico (Câmera) -->
+        <section id="camera-screen" class="view">
+            <header class="app-header">
+                <button class="btn-back" id="btn-back-anamnesis">←</button>
+                <h3>Scanner Biométrico</h3>
+            </header>
+            
+            <div class="camera-container">
+                <div class="video-wrapper">
+                    <video id="camera-feed" autoplay playsinline muted></video>
+                    <canvas id="vision-canvas"></canvas>
+                    <div class="hud-overlay">
+                        <div class="hud-corner top-left"></div>
+                        <div class="hud-corner top-right"></div>
+                        <div class="hud-corner bottom-left"></div>
+                        <div class="hud-corner bottom-right"></div>
+                        <div class="hud-center-ring"></div>
+                        <p class="hud-text">Posicione seu rosto no centro</p>
+                    </div>
+                </div>
+
+                <div class="camera-controls">
+                    <button id="btn-capture" class="btn-primary">
+                        <span class="icon-camera">📸</span> Escanear Face
+                    </button>
+                    <p class="tech-info">Visão Computacional: Luma & Contraste</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processamento AI -->
+        <section id="processing-screen" class="view">
+            <div class="processing-content">
+                <div class="scanner"></div>
+                <h3>Processando Dados Biométricos</h3>
+                <p>O Motor Lógico está analisando suas respostas e aplicando as regras operacionais da FITEC...</p>
+                <div class="progress-bar-linear">
+                    <div class="progress-fill-linear"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section id="result-screen" class="view">
+            <header class="app-header">
+                <button class="btn-back" id="btn-back-start">←</button>
+                <h3>Diagnóstico Preventivo</h3>
+            </header>
+
+            <div class="result-container">
+                <div class="result-badge" id="skin-type-badge">
+                    <h2>Pele Oleosa</h2>
+                    <span>Propensão Leve à Acne</span>
+                </div>
+
+                <div class="alert-box warning" id="safe-fail-alert" style="display: none;">
+                    <strong>⚠️ Alerta Clínico:</strong>
+                    <p>Detectamos alta sensibilidade ou grau inflamatório severo. Recomendamos a suspensão do uso de ácidos over-the-counter (AHA/BHA) e procura de um dermatologista.</p>
+                </div>
+
+                <div class="routine-card">
+                    <h4>Recomendação de Autocuidado</h4>
+                    <ul id="routine-list">
+                    </ul>
+                </div>
+                
+                <div style="display:flex; gap:16px; margin-top:24px;">
+                    <button id="btn-print-laudo" class="btn-primary" style="flex: 2;">📄 Laudo Oficial A4</button>
+                    <button id="btn-goto-feedback" class="btn-secondary" style="flex: 1; padding: 16px;">Finalizar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Avaliação / Feedback -->
+        <section id="feedback-screen" class="view">
+            <div class="form-container" style="justify-content: center; text-align: center;">
+                <h2 style="color: var(--color-primary); margin-bottom: 8px;">Pesquisa de Qualidade</h2>
+                <p style="color: var(--color-text-muted); margin-bottom: 32px; font-size: 0.9rem;">A sua opinião ajuda a nossa clínica-escola e a inteligência IA do PeleMap a evoluírem.</p>
+                
+                <div class="feedback-card">
+                    <h4>Atendimento do Profissional/Aluno</h4>
+                    <div class="star-rating" id="rating-service">
+                        <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+                    </div>
+                </div>
+
+                <div class="feedback-card">
+                    <h4>Tecnologia e Diagnóstico PeleMap</h4>
+                    <div class="star-rating" id="rating-tech">
+                        <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-top: 24px; text-align: left;">
+                    <label>Sugestões ou Comentários (Opcional)</label>
+                    <input type="text" id="feedback-comments" placeholder="Deixe um breve relato...">
+                </div>
+
+                <button id="btn-submit-feedback" class="btn-primary ripple" style="margin-top: 32px;">Enviar Avaliação</button>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Laudo Oficial (Invisível na tela normal, visível na impressão) -->
+    <div id="print-laudo" class="print-only">
+        <div class="laudo-header">
+            <img src="assets/img/colegio_logo.png" class="laudo-logo left" alt="Logo Colegio">
+            <div class="laudo-titlebox">
+                <h1>Laudo de Avaliação Estética e Preventiva</h1>
+                <h2>PeleMap - IA Biométrica</h2>
+                <h3>Colégio Estadual Prof.ª A. A. C. Do Prado</h3>
+            </div>
+            <img src="assets/img/pelemap_logo.png" class="laudo-logo right" alt="Logo PeleMap">
+        </div>
+
+        <div class="laudo-body">
+            <div class="laudo-row">
+                <strong>Paciente/Avaliado:</strong> <span id="laudo-nome">------------</span>
+                <span style="margin-left: 20px;"><strong>Idade:</strong> <span id="laudo-idade">--</span> anos</span>
+            </div>
+            <div class="laudo-row">
+                <strong>Data de Avaliação:</strong> <span id="laudo-data">------------</span>
+                <span style="margin-left: 20px;"><strong>Contato:</strong> <span id="laudo-telefone">----</span></span>
+            </div>
+            <div class="laudo-row" style="margin-top: 8px;">
+                <strong>Queixa Principal Clínica:</strong> <span id="laudo-queixa">----</span>
+            </div>
+
+            <hr class="laudo-divider">
+
+            <div class="laudo-section">
+                <h3>1. Diagnóstico Clínico Algorítmico</h3>
+                <p><strong>Biotipo Cutâneo:</strong> <span id="laudo-biotipo">----</span></p>
+                <p><strong>Nível de Propensão Acneica:</strong> <span id="laudo-acne">----</span></p>
+            </div>
+
+            <div class="laudo-section" id="laudo-encaminhamento" style="display: none; border-left: 4px solid #ef4444; padding-left: 10px;">
+                <h3 style="color: #ef4444;">🚨 ALERTA E ENCAMINHAMENTO CLÍNICO</h3>
+                <p>Foi detectado comportamento de HIPERSENSIBILIDADE TISSULAR ou GRAU INFLAMATÓRIO SEVERO. A inteligência artificial recomenda estritamente a interrupção do uso de cosméticos ablativos, esfoliantes duros ou ácidificação sem supervisão (Safe-Fail ativado). <strong>Encaminhamento ao médico dermatologista é mandatório.</strong></p>
+            </div>
+
+            <div class="laudo-section">
+                <h3>2. Prescrição Fitocosmética e Autocuidado Recomendado</h3>
+                <ul id="laudo-routine-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+
+            <div class="laudo-footer">
+                <p><strong>AVISO LEGAL:</strong> Este laudo é um projeto de iniciação científica (FITEC) construído com base em I.A.</p>
+                <div class="signature">
+                    ___________________________________________<br>
+                    Assinatura do Profissional / Sistema PeleMap
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/visionEngine.js"></script>
+    <script src="js/rulesEngine.js"></script>
+    <script src="js/anamnesis.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
